@@ -1,0 +1,15 @@
+template:
+  id: visualization-stage
+  name: "Scene Creation and Image Prompt Generation"
+  version: 1.0
+
+agent: '@art_director' # The primary agent for this stage
+
+tasks:
+  - instruction: 'tasks/05-chunk-draft-into-scenes.md' # This simplified task represents the full visualization process
+    input:
+      - name: final_drafts_list
+        source: '{{writing.output.final_drafts_list}}'
+    output:
+      - name: project_complete_output
+        format: json

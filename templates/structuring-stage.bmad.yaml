@@ -1,0 +1,17 @@
+template:
+  id: structuring-stage
+  name: "Structuring and Orchestration"
+  version: 1.0
+
+agent: '@orchestrator'
+
+tasks:
+  - instruction: 'tasks/02-create-section-briefs.md'
+    input:
+      - name: cognitive_blueprint
+        source: '{{research.output.cognitive_blueprint}}'
+    output:
+      - name: section_briefs_list
+        format: json
+      - name: global_context
+        format: json

@@ -1,0 +1,23 @@
+{
+  "name": "creative-writing-pack",
+  "version": "1.0.0",
+  "description": "An autonomous multi-agent framework for creative content generation, based on the BMAD Method.",
+  "main": "engine.js",
+  "bin": {
+    "creative-pack": "./cli.js"
+  },
+  "scripts": {
+    "build": "node ./build-bundles.js",
+    "start": "node ./cli.js"
+  },
+  "keywords": ["ai", "agents", "writing", "bmad"],
+  "author": "Writer's Collective",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^9.0.0",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "glob": "^8.0.0"
+  }
+}

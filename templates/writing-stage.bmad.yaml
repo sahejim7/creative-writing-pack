@@ -1,0 +1,23 @@
+template:
+  id: writing-stage
+  name: "Section Writing and Editing"
+  version: 1.0
+
+agent: '@writer' # The primary agent for the stage
+
+# A real engine would use this block to manage the review loop
+quality_gate:
+  editor_agent: '@editor'
+  max_revisions: 2
+  on_failure: 'approve_with_notes'
+
+tasks:
+  - instruction: 'tasks/03-draft-section.md' # This is a simplified representation of the loop
+    input:
+      - name: section_briefs_list
+        source: '{{structuring.output.section_briefs_list}}'
+      - name: global_context
+        source: '{{structuring.output.global_context}}'
+    output:
+      - name: final_drafts_list
+        format: json

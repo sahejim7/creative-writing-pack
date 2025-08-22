@@ -1,0 +1,23 @@
+template:
+  id: creative-writing-project
+  name: Autonomous Content Generation Workflow
+  version: 1.0
+  output: { format: json, destination: 'file', filename: 'final-project-output.json' }
+
+workflow:
+  stages:
+    - id: research
+      template: ./templates/research-stage.bmad.yaml
+      description: "Generate the foundational cognitive blueprint from the user prompt."
+
+    - id: structuring
+      template: ./templates/structuring-stage.bmad.yaml
+      description: "Break the blueprint into actionable section briefs."
+
+    - id: writing
+      template: ./templates/writing-stage.bmad.yaml
+      description: "Write, review, and finalize all sections based on the briefs."
+
+    - id: visualization
+      template: ./templates/visualization-stage.bmad.yaml
+      description: "Create scene chunks and image prompts for the final drafts."

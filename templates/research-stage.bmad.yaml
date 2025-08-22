@@ -1,0 +1,15 @@
+template:
+  id: research-stage
+  name: "Deep Research and Blueprint Generation"
+  version: 1.0
+
+agent: '@researcher'
+
+tasks:
+  - instruction: 'tasks/01-generate-blueprint.md'
+    input:
+      - name: user_brief
+        source: '{{workflow.start_prompt}}'
+    output:
+      - name: cognitive_blueprint
+        format: json
